@@ -2,9 +2,9 @@
 
 > Plataforma IoT para monitorização e gestão de apiários, concebida para transformar leituras recolhidas nas colmeias em informação útil, histórico, alertas e registos de intervenção.
 
-**Estado do projeto:** planeamento e consolidação do protótipo  
-**Versão documental:** 0.1.0  
-**Última atualização:** 21 de julho de 2026
+- **Estado do projeto:** validação inicial do protótipo em bancada
+- **Versão documental:** 0.2.0
+- **Última atualização:** 6 de dezembro de 2026
 
 ## Visão geral
 
@@ -40,16 +40,7 @@ O reconhecimento da Vespa velutina e outras funcionalidades de inteligência art
 
 ## Protótipo físico
 
-O protótipo base inclui atualmente:
-
-- ESP32;
-- BME280 para temperatura, humidade e pressão no exterior;
-- duas sondas DS18B20 para temperatura dos ninhos;
-- RTC DS3231 para data e hora;
-- ecrã OLED;
-- módulo microSD;
-- células de carga e módulo HX711;
-- alimentação solar e bateria no apiário.
+Em dezembro, o ESP32 na placa de bornes apresentou data, hora e leituras do BME280 no OLED com o RTC DS3231 integrado. Os próximos ensaios de bancada incluem as duas DS18B20, a revalidação do microSD e um teste integrado de 48 horas. As células de carga e o HX711 ficam para a fase seguinte. A alimentação solar e a bateria estão previstas para o piloto no apiário.
 
 O estado de integração e os pontos que ainda necessitam de validação estão registados em [Estado atual do protótipo](docs/02-estado-atual-prototipo.md).
 
@@ -84,6 +75,11 @@ As pastas de implementação serão criadas à medida que cada componente for in
 
 - [Visão e âmbito](docs/01-visao-e-ambito.md)
 - [Estado atual do protótipo](docs/02-estado-atual-prototipo.md)
+- [Contrato de telemetria](docs/03-contrato-telemetria.md)
+- [Diário de desenvolvimento](docs/04-diario-de-desenvolvimento.md)
+- [Hardware e ligações de bancada](docs/05-hardware-e-ligacoes.md)
+- [Registo de testes e evidência fotográfica](docs/06-registo-de-testes.md)
+- [Firmware de testes](firmware/tests/README.md)
 - [Inventário do firmware original](firmware/legacy/README.md)
 
 ## Próximos marcos

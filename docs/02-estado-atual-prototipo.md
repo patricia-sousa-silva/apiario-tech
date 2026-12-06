@@ -3,14 +3,14 @@
 | Campo | Valor |
 |---|---|
 | Documento | Estado atual do protótipo |
-| Versão | 0.1.0 |
-| Estado | Inventário inicial — requer validação em bancada |
+| Versão | 0.2.0 |
+| Estado | Validação inicial em bancada |
 | Responsável | Patrícia Silva |
-| Data de referência | 21 de julho de 2026 |
+| Data de referência | 6 de dezembro de 2026 |
 
 ## 1. Finalidade
 
-Este documento regista o ponto de partida técnico do Apiário Tech antes da reorganização profissional do firmware e do desenvolvimento da plataforma web.
+Este documento acompanha a validação técnica do protótipo. O [registo de testes de dezembro](06-registo-de-testes.md) reúne os resultados, as fotografias e o incidente do primeiro BME280.
 
 O seu objetivo é separar claramente:
 
@@ -33,12 +33,12 @@ Nenhum item marcado como “a validar” deverá ser tratado como concluído sem
 
 | Componente | Finalidade | Estado documental |
 |---|---|---|
-| ESP32 | Controlador do protótipo e recolha de dados | Disponível; modelo e revisão da placa a registar |
-| BME280 | Temperatura, humidade e pressão exteriores | Já utilizado; funcionamento e atualização das leituras a revalidar |
+| ESP32 e placa de bornes | Controlador do protótipo e ligação dos módulos | Montagem em bancada funcional no teste inicial; revisão da placa a registar |
+| BME280 | Temperatura, humidade e pressão exteriores | Módulo de substituição com valores plausíveis; precisão e estabilidade por validar |
 | 2 × DS18B20 | Temperatura no ninho de cada colmeia | Disponíveis; integração simultânea a confirmar |
-| OLED I2C | Visualização local | Já utilizado; conteúdo e estabilidade a revalidar |
-| RTC DS3231 | Data e hora durante funcionamento offline | Disponível; configuração, retenção e precisão a confirmar |
-| Módulo microSD | Armazenamento local de telemetria | Problema conhecido; ainda não considerado estável |
+| OLED I2C | Visualização local | Data, hora e leituras visíveis em bancada; estados de falha e estabilidade por testar |
+| RTC DS3231 | Data e hora durante funcionamento offline | Data e hora apresentadas; retenção e precisão a confirmar |
+| Módulo microSD | Armazenamento local de telemetria | CS em GPIO 17 validado no hardware de julho; ensaio na montagem de dezembro pendente |
 | Cartão microSD | Suporte de armazenamento | Capacidade, formatação e compatibilidade a registar |
 | HX711 | Conversão do sinal das células de carga | Disponível; integração e calibração pendentes |
 | Células de carga | Medição do peso | Disponíveis; quantidade, capacidade e montagem final a documentar |
@@ -49,17 +49,17 @@ Nenhum item marcado como “a validar” deverá ser tratado como concluído sem
 
 ## 4. Estado do firmware
 
-Existe código funcional de experiências anteriores com o ESP32, sensores e OLED, mas ainda não existe uma versão base controlada neste repositório.
+O repositório inclui [firmware modular](../firmware/apiario_tech/) e [sketches de teste](../firmware/tests/). A versão exata carregada a 5 e 6 de dezembro está por recuperar.
 
 | Área | Estado atual | Ação necessária |
 |---|---|---|
 | Arranque do ESP32 | Algum software já executado no protótipo | Recolher o código atual e confirmar placa/configuração |
-| BME280 | Leituras já apresentadas; foi relatada pouca ou nenhuma variação dos valores | Repetir teste controlado e distinguir estabilidade ambiental de leitura congelada |
+| BME280 | Leituras plausíveis com o módulo de substituição | Testar resposta a mudanças controladas e comparar com referência |
 | DS18B20 | Hardware previsto para duas colmeias | Confirmar endereços, pino, resolução e leitura simultânea |
 | OLED | Utilizado para apresentação local | Definir e testar os estados normal, aviso e erro |
-| RTC DS3231 | Previsto para data e hora reais | Confirmar leitura, acerto, bateria e recuperação após reinício |
-| microSD | Integração tentada sem funcionamento fiável | Diagnosticar isoladamente antes de integrar no ciclo completo |
-| CSV | Objetivo já definido | Criar e versionar o formato após estabilizar microSD/RTC |
+| RTC DS3231 | Data e hora visíveis no OLED em dezembro | Confirmar acerto, bateria e recuperação após reinício |
+| microSD | Teste dedicado e correção de CS versionados | Revalidar isoladamente na montagem de dezembro |
+| CSV | Firmware e contrato de telemetria versionados | Validar saída real depois de estabilizar microSD e RTC |
 | HX711 e peso | Ainda não estabilizado | Montar, calibrar e testar uma balança completa |
 | Comunicação remota | Não implementada | Manter fora do firmware base até o fluxo local estar estável |
 | Gestão de erros | Não documentada | Definir códigos/estados de erro por componente |
@@ -69,7 +69,7 @@ Existe código funcional de experiências anteriores com o ESP32, sensores e OLE
 
 ### 5.1 microSD
 
-O leitor de microSD ainda não funciona de forma fiável. Este problema é bloqueador para o armazenamento local e deverá ser investigado separadamente, começando por um programa mínimo que apenas inicialize o cartão, crie um ficheiro, escreva uma linha, leia o conteúdo e feche o ficheiro.
+O histórico inclui falhas de integração e uma correção de CS para GPIO 17 validada no hardware de julho. Na montagem de dezembro, começar pelo [teste isolado](../firmware/tests/test_microsd/test_microsd.ino) e confirmar a leitura do ficheiro após escrita e reinício.
 
 Devem ser registados:
 
@@ -83,7 +83,7 @@ Devem ser registados:
 
 ### 5.2 BME280
 
-Foi anteriormente observado que os valores pareciam variar pouco ou não variar. Antes de alterar o código, deve ser realizado um teste reproduzível com mudanças ambientais simples e registo temporal das leituras. O objetivo é determinar se existe uma leitura congelada, intervalo de atualização incorreto, endereço/biblioteca inadequados ou apenas estabilidade do ambiente.
+O primeiro módulo apresentou pressão anómala. As leituras ficaram plausíveis após trocar o módulo e substituir a breadboard pela placa de bornes. A causa original continua por confirmar. Ver [INC-001 e os resultados observados](06-registo-de-testes.md#inc-001--pressão-anómala-no-primeiro-bme280).
 
 ### 5.3 Ausência de inventário técnico completo
 
@@ -95,7 +95,7 @@ Ainda não estão registados de forma centralizada:
 - versão do ambiente de desenvolvimento;
 - código mais recente;
 - exemplos reais de saída do monitor série;
-- fotografias da montagem;
+- confirmação do percurso dos fios visíveis nas fotografias;
 - resultados e duração dos testes já efetuados.
 
 Estes dados serão recolhidos sem assumir que a montagem atual é a definitiva.
@@ -116,18 +116,18 @@ Estes dados serão recolhidos sem assumir que a montagem atual é a definitiva.
 | ID | Teste | Critério de aceitação | Estado |
 |---|---|---|---|
 | HW-001 | Arranque e reinício do ESP32 | Arranca repetidamente sem intervenção manual | Por executar |
-| HW-002 | Leitura do BME280 | Produz novas leituras e reage a alteração ambiental | Por executar |
+| HW-002 | Leitura do BME280 | Produz novas leituras e reage a alteração ambiental | Leitura inicial plausível; resposta controlada pendente |
 | HW-003 | Duas sondas DS18B20 | As duas são identificadas e lidas sem troca de colmeia | Por executar |
-| HW-004 | RTC após corte de energia | Mantém data/hora dentro da tolerância definida | Por executar |
-| HW-005 | OLED | Apresenta leitura e falha de sensor de forma distinta | Por executar |
+| HW-004 | RTC após corte de energia | Mantém data/hora dentro da tolerância definida | Data e hora visíveis; corte de energia por testar |
+| HW-005 | OLED | Apresenta leitura e falha de sensor de forma distinta | Visualização funcional; estado de falha por testar |
 | HW-006 | Escrita no microSD | Cria, escreve, fecha e lê ficheiro em reinícios sucessivos | Por executar |
 | HW-007 | CSV | Cada linha respeita o formato e possui data/hora válida | Por executar |
 | HW-008 | Sensor ausente | O sistema continua e regista o erro sem inventar valor | Por executar |
 | HW-009 | Falha durante escrita | O ficheiro continua utilizável após recuperação | Por executar |
 | HW-010 | Balança/HX711 | Mede cargas conhecidas dentro da tolerância definida | Por executar |
-| HW-011 | Teste contínuo | Funciona sem bloqueio durante o período que vier a ser definido | Por executar |
+| HW-011 | Teste contínuo | Funciona durante 48 horas com os critérios acordados antes do ensaio | Por executar |
 
-As tolerâncias, a frequência de leitura e a duração do teste contínuo serão definidas antes da execução, para evitar alterar os critérios depois de observar o resultado.
+As tolerâncias e a frequência de leitura do teste contínuo serão definidas antes da execução.
 
 ## 8. Evidências a guardar
 
@@ -163,3 +163,4 @@ A fase 0 ficará concluída quando:
 | Versão | Data | Alteração |
 |---|---|---|
 | 0.1.0 | 21-07-2026 | Criação do inventário técnico inicial |
+| 0.2.0 | 06-12-2026 | Resultados iniciais com placa de bornes, OLED, RTC e BME280 |
