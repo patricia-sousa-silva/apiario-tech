@@ -10,7 +10,7 @@
 
 ## 1. Finalidade
 
-Este documento acompanha a validação técnica do protótipo. O [registo de testes de dezembro](06-registo-de-testes.md) reúne os resultados, as fotografias e o incidente do primeiro BME280.
+A 5 de dezembro de 2026 começou a montagem do primeiro protótipo destinado ao apiário, com a passagem da breadboard para a placa de bornes. Os resultados desta fase dizem respeito à bancada. A instalação e os ensaios no terreno estão previstos para uma etapa posterior. O [registo de testes de dezembro](06-registo-de-testes.md) reúne os resultados, as fotografias e o incidente do primeiro BME280.
 
 O seu objetivo é separar claramente:
 

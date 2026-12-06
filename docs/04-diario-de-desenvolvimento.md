@@ -2,7 +2,7 @@
 
 ## 5 de dezembro de 2026
 
-A montagem com ESP32 passou da breadboard para uma placa de bornes. O Arduino IDE foi configurado no novo computador para o teste do OLED. O funcionamento inicial do ecrã foi reportado na conversa de acompanhamento.
+A passagem do ESP32 da breadboard para a placa de bornes marcou o início da montagem do primeiro protótipo destinado ao apiário. A validação começou em bancada. O Arduino IDE foi configurado no novo computador para o teste do OLED. O funcionamento inicial do ecrã foi reportado na conversa de acompanhamento.
 
 ## 6 de dezembro de 2026
 

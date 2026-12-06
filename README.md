@@ -2,7 +2,7 @@
 
 > Plataforma IoT para monitorização e gestão de apiários, concebida para transformar leituras recolhidas nas colmeias em informação útil, histórico, alertas e registos de intervenção.
 
-- **Estado do projeto:** validação inicial do protótipo em bancada
+- **Estado do projeto:** montagem e validação em bancada do primeiro protótipo destinado ao apiário
 - **Versão documental:** 0.2.0
 - **Última atualização:** 6 de dezembro de 2026
 
@@ -40,7 +40,9 @@ O reconhecimento da Vespa velutina e outras funcionalidades de inteligência art
 
 ## Protótipo físico
 
-Em dezembro, o ESP32 na placa de bornes apresentou data, hora e leituras do BME280 no OLED com o RTC DS3231 integrado. Os próximos ensaios de bancada incluem as duas DS18B20, a revalidação do microSD e um teste integrado de 48 horas. As células de carga e o HX711 ficam para a fase seguinte. A alimentação solar e a bateria estão previstas para o piloto no apiário.
+A 5 de dezembro de 2026, o ESP32 passou da montagem experimental em breadboard para uma placa de bornes. Com esta mudança começou a montagem do primeiro protótipo destinado a ser instalado no apiário.
+
+A 6 de dezembro, o OLED apresentou a data e a hora do RTC DS3231 e as leituras ambientais do BME280. Seguem-se os ensaios de bancada com as duas DS18B20, a revalidação do microSD e um teste integrado de 48 horas. A balança com HX711 fica para a fase seguinte. A instalação no terreno, com alimentação solar e bateria, está prevista para o piloto.
 
 O estado de integração e os pontos que ainda necessitam de validação estão registados em [Estado atual do protótipo](docs/02-estado-atual-prototipo.md).
 
